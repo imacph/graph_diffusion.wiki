@@ -3,6 +3,24 @@
 
 Visualization and simulation framework for studying diffusion dynamics on graph-structured domains. Includes a GPU-accelerated rendering library and a second-order implicit diffusion solver, wired together in an interactive application with a graph editor, play/pause/reset controls, real-time edge flux visualization, and a full camera system with zoom and pan.
 
+## About
+
+Graph Diffusion is a browser-based tool for building, editing, and simulating the **heat equation on arbitrary weighted graphs**:
+
+$$\frac{du}{dt} = -D \cdot L \cdot u$$
+
+where $L$ is the weighted graph Laplacian and $u$ is a scalar quantity distributed across the nodes — think temperature, concentration, or any conserved field that spreads through a network.
+
+The project is split into three independently usable layers:
+
+| Layer | What it does |
+|---|---|
+| **Rendering library** | GPU-accelerated graph visualization via PixiJS v8 — node colors/sizes encode values, animated flux arrows show edge flow |
+| **Diffusion solver** | Numerically stable BDF2 implicit time-stepping with precomputed LU factorization; conserves mass to floating-point precision |
+| **Interactive app** | Editor + simulation modes, real-time diagnostics panel with configurable time-series plots, camera with zoom/pan |
+
+**Use cases:** exploring how network topology affects diffusion speed, visualizing information or heat spreading through a graph, experimenting with Dirichlet boundary conditions, or as a foundation for more complex PDE solvers on graphs.
+
 ## Quick Start
 
 ```bash
